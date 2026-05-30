@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered text sentiment analysis using VADER and DistilBERT transformer models. Analyze emotions and tone in any text instantly.">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>AI Sentiment Analyzer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- HEADER / NAVIGATION                                        -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <header class="header" role="banner">
+        <div class="header-inner container">
+            <!-- Brand -->
+            <a href="#" class="brand" aria-label="SentimentAI Home">
+                <span class="brand-icon" aria-hidden="true">🧠</span>
+                <span class="brand-name">Sentiment<span class="brand-accent">AI</span></span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="#analyzer" class="nav-link active" data-section="analyzer">Analyzer</a></li>
+                    <li><a href="#history" class="nav-link" data-section="history">History</a></li>
+                    <li><a href="#analytics" class="nav-link" data-section="analytics">Analytics</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+                <span class="theme-icon theme-icon--dark" aria-hidden="true">☀️</span>
+                <span class="theme-icon theme-icon--light" aria-hidden="true">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT                                               -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <main class="main" role="main">
+
+        <!-- ─── Hero / Analyzer Section ─────────────────────────── -->
+        <section id="analyzer" class="section hero-section" aria-label="Text Sentiment Analyzer">
+            <div class="container">
+                <!-- Hero Header -->
+                <div class="hero-header">
+                    <h1 class="hero-title">Analyze Text <span class="gradient-text">Sentiment</span></h1>
+                    <p class="hero-subtitle">Powered by <strong>VADER</strong> &amp; <strong>DistilBERT</strong> AI Models</p>
+                </div>
+
+                <!-- Analyzer Card -->
+                <div class="analyzer-card glass-card">
+                    <!-- Textarea -->
+                    <div class="textarea-wrapper">
+                        <label for="textInput" class="sr-only">Enter text to analyze</label>
+                        <textarea
+                            id="textInput"
+                            class="text-input"
+                            placeholder="Enter or paste your text here to analyze its sentiment…"
+                            rows="6"
+                            maxlength="5000"
+                            aria-describedby="charCount"
+                        ></textarea>
+                        <span class="char-count" id="charCount" aria-live="polite">0 / 5000</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="analyzeBtn" class="btn btn-primary analyze-btn" aria-label="Analyze sentiment of entered text">
+                            <span class="btn-content">
+                                <span class="btn-icon" aria-hidden="true">✨</span>
+                                <span class="btn-text">Analyze Sentiment</span>
+                            </span>
+                            <span class="btn-loader" aria-hidden="true">
+                                <span class="spinner"></span>
+                                <span>Analyzing…</span>
+                            </span>
+                        </button>
+                        <button id="voiceBtn" class="btn btn-voice" aria-label="Voice input" title="Click to dictate text">
+                            <span class="voice-icon">🎤</span>
+                            <span class="voice-waves" aria-hidden="true">
+                                <span class="wave"></span>
+                                <span class="wave"></span>
+                                <span class="wave"></span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Loading Overlay -->
+                    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+                        <div class="loading-spinner"></div>
+                        <p>Processing with AI models…</p>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div class="result-card glass-card hidden" id="resultCard" aria-label="Analysis Results" role="region" tabindex="-1">
+                    <h2 class="result-title">Analysis Result</h2>
+
+                    <div class="result-grid">
+                        <!-- Sentiment Badge -->
+                        <div class="result-section result-sentiment">
+                            <span class="result-label">Sentiment</span>
+                            <span class="sentiment-badge" id="sentimentLabel">—</span>
+                        </div>
+
+                        <!-- Confidence Ring -->
+                        <div class="result-section result-confidence">
+                            <span class="result-label">Confidence</span>
+                            <div class="confidence-ring" id="confidenceRing" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                <svg class="ring-svg" viewBox="0 0 120 120">
+                                    <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                                    <circle class="ring-fill" cx="60" cy="60" r="52" id="ringFill"/>
+                                </svg>
+                                <span class="confidence-value" id="confidenceScore">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Comparison -->
+                    <div class="model-comparison">
+                        <h3 class="comparison-title">Model Comparison</h3>
+                        <div class="model-grid">
+                            <!-- VADER -->
+                            <div class="model-card glass-card-inner">
+                                <div class="model-header">
+                                    <span class="model-icon" aria-hidden="true">📊</span>
+                                    <span class="model-name">VADER</span>
+                                    <span class="model-tag">Rule-Based</span>
+                                </div>
+                                <div class="model-scores" id="vaderScores">
+                                    <div class="score-row">
+                                        <span class="score-label">Compound</span>
+                                        <span class="score-bar-wrapper"><span class="score-bar" id="vaderCompound"></span></span>
+                                        <span class="score-value" id="vaderCompoundVal">—</span>
+                                    </div>
+                                    <div class="score-row">
+                                        <span class="score-label">Positive</span>
+                                        <span class="score-bar-wrapper"><span class="score-bar positive-bar" id="vaderPos"></span></span>
+                                        <span class="score-value" id="vaderPosVal">—</span>
+                                    </div>
+                                    <div class="score-row">
+                                        <span class="score-label">Negative</span>
+                                        <span class="score-bar-wrapper"><span class="score-bar negative-bar" id="vaderNeg"></span></span>
+                                        <span class="score-value" id="vaderNegVal">—</span>
+                                    </div>
+                                    <div class="score-row">
+                                        <span class="score-label">Neutral</span>
+                                        <span class="score-bar-wrapper"><span class="score-bar neutral-bar" id="vaderNeu"></span></span>
+                                        <span class="score-value" id="vaderNeuVal">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Transformer -->
+                            <div class="model-card glass-card-inner">
+                                <div class="model-header">
+                                    <span class="model-icon" aria-hidden="true">🤖</span>
+                                    <span class="model-name">DistilBERT</span>
+                                    <span class="model-tag">Transformer</span>
+                                </div>
+                                <div class="model-scores" id="transformerScores">
+                                    <div class="score-row">
+                                        <span class="score-label">Label</span>
+                                        <span class="score-value transformer-label" id="transformerLabel">—</span>
+                                    </div>
+                                    <div class="score-row">
+                                        <span class="score-label">Score</span>
+                                        <span class="score-bar-wrapper"><span class="score-bar" id="transformerBar"></span></span>
+                                        <span class="score-value" id="transformerScore">—</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timestamp -->
+                    <div class="result-timestamp">
+                        <span id="resultTimestamp">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── History Section ─────────────────────────────────── -->
+        <section id="history" class="section history-section" aria-label="Analysis History">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Analysis History</h2>
+                        <p class="section-subtitle"><span id="historyCount">0</span> entries</p>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="exportCsvBtn" aria-label="Export history as CSV">
+                            <span aria-hidden="true">📥</span> Export CSV
+                        </button>
+                        <button class="btn btn-danger" id="clearHistoryBtn" aria-label="Clear all history">
+                            <span aria-hidden="true">🗑️</span> Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="table-wrapper glass-card">
+                    <table class="history-table" id="historyTable" aria-label="Sentiment analysis history">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Text</th>
+                                <th scope="col">Sentiment</th>
+                                <th scope="col">Confidence</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- Rows rendered by JS -->
+                        </tbody>
+                    </table>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <span class="empty-icon" aria-hidden="true">📭</span>
+                        <p class="empty-text">No analysis history yet</p>
+                        <p class="empty-subtext">Analyze some text to see your history here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Analytics Section ───────────────────────────────── -->
+        <section id="analytics" class="section analytics-section" aria-label="Analytics Dashboard">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Analytics Dashboard</h2>
+                        <p class="section-subtitle">Visual insights from your analyses</p>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-container glass-card">
+                        <h3 class="chart-title">Sentiment Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="sentimentChart" aria-label="Doughnut chart showing sentiment distribution"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container glass-card">
+                        <h3 class="chart-title">Confidence Trend</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="confidenceChart" aria-label="Line chart showing confidence scores over time"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <span class="stat-icon" aria-hidden="true">📈</span>
+                        <span class="stat-value" id="totalAnalyses">0</span>
+                        <span class="stat-label">Total Analyses</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span class="stat-icon" aria-hidden="true">🎯</span>
+                        <span class="stat-value" id="avgConfidence">0%</span>
+                        <span class="stat-label">Avg. Confidence</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span class="stat-icon" aria-hidden="true">🏆</span>
+                        <span class="stat-value" id="mostCommon">—</span>
+                        <span class="stat-label">Most Common</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- FOOTER                                                     -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-inner">
+            <p class="footer-text">
+                Built with <span class="footer-heart" aria-label="love">❤️</span> using
+                <strong>FastAPI</strong>, <strong>VADER</strong> &amp; <strong>HuggingFace Transformers</strong>
+            </p>
+            <p class="footer-copy">&copy; 2026 SentimentAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- TOAST CONTAINER                                            -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- Scripts (order matters) -->
+    <script src="js/voice.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual Environment
+venv/
+env/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ML Models Cache
+.cache/
+
+# Logs
+*.log
+
+# Distribution
+*.tar.gz
+*.whl
+
+# pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Node (if any)
+node_modules/

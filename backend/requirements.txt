@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+nltk
+transformers
+torch
+aiofiles
+aiosqlite
+pydantic
+pytest
+httpx
+pytest-asyncio
