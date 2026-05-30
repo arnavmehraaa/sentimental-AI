@@ -19,9 +19,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from analyzer import SentimentAnalyzer
-from safety import detect_unsafe
-from database import (
+from .analyzer import SentimentAnalyzer
+from .safety import detect_unsafe
+from .database import (
     clear_history,
     delete_entry,
     get_analytics,
@@ -29,7 +29,7 @@ from database import (
     init_db,
     save_analysis,
 )
-from models import AnalyzeRequest, AnalyzeResponse, AnalyticsResponse, HistoryItem
+from .models import AnalyzeRequest, AnalyzeResponse, AnalyticsResponse, HistoryItem
 
 # --------------------------------------------------------------------------- #
 # Logging

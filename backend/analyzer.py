@@ -1,4 +1,5 @@
 import logging
+import threading
 from typing import Dict, Any
 
 import nltk
@@ -57,20 +58,36 @@ class SentimentAnalyzer:
 
         logger.info("Initializing VADER SentimentIntensityAnalyzer …")
         self.vader = SentimentIntensityAnalyzer()
+        # Use fallback immediately so initialization is fast. Load the HF
+        # transformer asynchronously in the background to avoid blocking
+        # application startup (model downloads can be slow).
+        logger.info("Initializing transformer as fallback (background load) …")
+        self.transformer = _FallbackTransformerPipeline(self.vader)
 
-        logger.info("Loading HuggingFace transformer pipeline …")
+        # Start background loader thread
+        self._loader_thread = threading.Thread(
+            target=self._load_transformer, daemon=True
+        )
+        self._loader_thread.start()
+        logger.info("SentimentAnalyzer ready (transformer loading in background).")
+
+    def _load_transformer(self) -> None:
+        """Background loader that attempts to replace the fallback with the
+        HuggingFace transformer pipeline when available.
+        """
+        logger.info("Background: loading HuggingFace transformer pipeline …")
         try:
-            self.transformer = pipeline(
+            tf = pipeline(
                 "sentiment-analysis",
                 model="distilbert-base-uncased-finetuned-sst-2-english",
             )
+            self.transformer = tf
+            logger.info("Background: transformer pipeline loaded.")
         except Exception as exc:
             logger.warning(
-                "Transformer pipeline unavailable (%s); using fallback.",
+                "Background: transformer pipeline unavailable (%s); keeping fallback.",
                 exc,
             )
-            self.transformer = _FallbackTransformerPipeline(self.vader)
-        logger.info("SentimentAnalyzer ready.")
 
     # --------------------------------------------------------------------- #
     # Public API
