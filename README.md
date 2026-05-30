@@ -64,7 +64,7 @@ ai-sentiment-analyzer/
 │   ├── analyzer.py          # Dual-model sentiment analysis engine
 │   ├── database.py          # SQLite database operations
 │   ├── models.py            # Pydantic request/response schemas
-│   ├── test_api.py          # API endpoint tests
+│   ├── README.md            # Backend run instructions and helper scripts
 │   └── requirements.txt     # Python dependencies
 ├── frontend/
 │   ├── index.html           # Single-page application
@@ -112,10 +112,21 @@ ai-sentiment-analyzer/
    ```
 
 4. **Run the application**
-   ```bash
-   cd backend
-   python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
-   ```
+  - Easiest (recommended): use the included run scripts in `backend/` for your platform. They create a virtual environment, install dependencies, and start the server.
+
+  ```bash
+  # Windows (PowerShell)
+  cd backend
+  ./run_backend.ps1
+
+  # Windows (cmd)
+  cd backend
+  run_backend.bat
+
+  # macOS / Linux
+  cd backend
+  ./run_backend.sh
+  ```
 
 5. **Open in browser**
    ```
