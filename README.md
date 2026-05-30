@@ -267,7 +267,12 @@ The final prediction combines both models with a weighted approach:
 
 ## 📸 Screenshots
 
-> Screenshots will be added after the application is running.
+> Click the thumbnail to play the demo video included in this repository.
+
+[![Demo video thumbnail](My%20Video-Thumbnail.jpg)](My%20Video.mp4)
+
+- **Video:** [My Video.mp4](My%20Video.mp4) — a short walkthrough of the app (included in repo)
+- **Thumbnail:** `My Video-Thumbnail.jpg`
 
 ---
 
