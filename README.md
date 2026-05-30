@@ -267,12 +267,15 @@ The final prediction combines both models with a weighted approach:
 
 ## 📸 Screenshots
 
-> Click the thumbnail to play the demo video included in this repository.
+> Demo video included below — it autoplays muted for quick previews.
 
-[![Demo video thumbnail](My%20Video-Thumbnail.jpg)](My%20Video.mp4)
+<div align="center">
+  <video src="My Video.mp4" poster="My Video-Thumbnail.jpg" autoplay muted loop controls width="720">
+    Your browser does not support the video tag. Download the demo: <a href="My Video.mp4">My Video.mp4</a>
+  </video>
+</div>
 
-- **Video:** [My Video.mp4](My%20Video.mp4) — a short walkthrough of the app (included in repo)
-- **Thumbnail:** `My Video-Thumbnail.jpg`
+Note: Some browsers block autoplay unless the video is muted; the file is muted by default for compatibility.
 
 ---
 
