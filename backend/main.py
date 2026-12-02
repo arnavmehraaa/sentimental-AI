@@ -10,9 +10,10 @@ import csv
 import io
 import logging
 import uuid
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List
+from typing import AsyncGenerator, List
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -43,6 +44,19 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------------------------------- #
 # Application factory
 # --------------------------------------------------------------------------- #
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    """Initialize database and sentiment models for the application lifespan."""
+    logger.info("Starting up – initialising database …")
+    await init_db()
+
+    logger.info("Starting up – loading sentiment models …")
+    app.state.analyzer = SentimentAnalyzer()
+
+    logger.info("Startup complete.")
+    yield
+
+
 app = FastAPI(
     title="AI Sentiment Analyzer",
     description=(
@@ -51,6 +65,7 @@ app = FastAPI(
         "analytics endpoints."
     ),
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Allow all origins during development so the frontend can talk to the API
@@ -62,25 +77,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-# --------------------------------------------------------------------------- #
-# Startup event – initialise DB & ML models once
-# --------------------------------------------------------------------------- #
-@app.on_event("startup")
-async def startup_event() -> None:
-    """Run once when the server starts.
-
-    1. Creates / migrates the SQLite database.
-    2. Loads VADER + transformer models into ``app.state.analyzer``.
-    """
-    logger.info("Starting up – initialising database …")
-    await init_db()
-
-    logger.info("Starting up – loading sentiment models …")
-    app.state.analyzer = SentimentAnalyzer()
-
-    logger.info("Startup complete.")
 
 
 # --------------------------------------------------------------------------- #

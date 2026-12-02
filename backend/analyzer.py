@@ -4,7 +4,6 @@ from typing import Dict, Any
 
 import nltk
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
-from transformers import pipeline
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +26,7 @@ class _FallbackTransformerPipeline:
     def __init__(self, vader: SentimentIntensityAnalyzer) -> None:
         self._vader = vader
 
-    def __call__(self, text: str, truncation: bool = True, max_length: int = 512):
+    def __call__(self, text: str, **_: Any):
         compound = self._vader.polarity_scores(text)["compound"]
         if compound >= VADER_POSITIVE_THRESHOLD:
             return [{"label": "POSITIVE", "score": 0.95}]
@@ -77,6 +76,8 @@ class SentimentAnalyzer:
         """
         logger.info("Background: loading HuggingFace transformer pipeline …")
         try:
+            from transformers import pipeline
+
             tf = pipeline(
                 "sentiment-analysis",
                 model="distilbert-base-uncased-finetuned-sst-2-english",

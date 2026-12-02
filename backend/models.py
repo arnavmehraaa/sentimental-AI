@@ -6,7 +6,7 @@ input validation, serialization, and OpenAPI documentation.
 """
 
 from pydantic import BaseModel, Field
-from typing import Dict, List
+from typing import Dict, List, Union
 
 
 class AnalyzeRequest(BaseModel):
@@ -42,7 +42,7 @@ class AnalyzeResponse(BaseModel):
     sentiment: str = Field(..., description="Sentiment label: Positive, Negative, or Neutral")
     confidence: float = Field(..., ge=0.0, le=1.0, description="Confidence score between 0 and 1")
     vader_scores: Dict[str, float] = Field(..., description="VADER polarity scores")
-    transformer_scores: Dict[str, float | str] = Field(
+    transformer_scores: Dict[str, Union[float, str]] = Field(
         ..., description="Transformer model scores"
     )
     text: str = Field(..., description="Original analyzed text")
