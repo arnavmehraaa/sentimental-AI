@@ -1,3 +1,6 @@
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $projectRoot
+
 if (-not (Test-Path -Path .venv)) {
     python -m venv .venv
 }
