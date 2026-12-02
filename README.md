@@ -19,7 +19,6 @@ A full-stack web application that analyzes user-entered text and predicts whethe
 - [Usage](#-usage)
 - [API Documentation](#-api-documentation)
 - [How It Works](#-how-it-works)
-- [Screenshots](#-screenshots)
 - [License](#-license)
 
 ---
@@ -262,20 +261,6 @@ The final prediction combines both models with a weighted approach:
 - If both models agree, their combined confidence increases
 - If they disagree, the higher-confidence model's prediction is favored
 - **Neutral** is assigned when VADER detects neutrality and the transformer's confidence is below 0.8
-
----
-
-## 📸 Screenshots
-
-> Demo video included below — it autoplays muted for quick previews.
-
-<div align="center">
-  <video src="My Video.mp4" poster="My Video-Thumbnail.jpg" autoplay muted loop controls width="720">
-    Your browser does not support the video tag. Download the demo: <a href="My Video.mp4">My Video.mp4</a>
-  </video>
-</div>
-
-Note: Some browsers block autoplay unless the video is muted; the file is muted by default for compatibility.
 
 ---
 
