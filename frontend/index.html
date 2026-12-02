@@ -56,54 +56,88 @@
         <!-- ─── Hero / Analyzer Section ─────────────────────────── -->
         <section id="analyzer" class="section hero-section" aria-label="Text Sentiment Analyzer">
             <div class="container">
-                <!-- Hero Header -->
-                <div class="hero-header">
-                    <h1 class="hero-title">Analyze Text <span class="gradient-text">Sentiment</span></h1>
-                    <p class="hero-subtitle">Powered by <strong>VADER</strong> &amp; <strong>DistilBERT</strong> AI Models</p>
-                </div>
+                <div class="hero-layout">
+                    <div class="hero-copy">
+                        <div class="hero-header">
+                            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> SENTIMENT INTELLIGENCE</p>
+                            <h1 class="hero-title">Every sentence<br>has a <span class="gradient-text">signal.</span></h1>
+                            <p class="hero-subtitle">Read the feeling behind the words with a clear, two-model perspective.</p>
+                        </div>
 
-                <!-- Analyzer Card -->
-                <div class="analyzer-card glass-card">
-                    <!-- Textarea -->
-                    <div class="textarea-wrapper">
-                        <label for="textInput" class="sr-only">Enter text to analyze</label>
-                        <textarea
-                            id="textInput"
-                            class="text-input"
-                            placeholder="Enter or paste your text here to analyze its sentiment…"
-                            rows="6"
-                            maxlength="5000"
-                            aria-describedby="charCount"
-                        ></textarea>
-                        <span class="char-count" id="charCount" aria-live="polite">0 / 5000</span>
+                        <div class="hero-models" aria-label="Analysis models">
+                            <div class="hero-model">
+                                <span class="model-indicator vader-indicator" aria-hidden="true"></span>
+                                <span class="hero-model-copy"><strong>VADER</strong><span>Lexical signals</span></span>
+                                <span class="hero-model-index">01</span>
+                            </div>
+                            <div class="hero-model">
+                                <span class="model-indicator bert-indicator" aria-hidden="true"></span>
+                                <span class="hero-model-copy"><strong>DistilBERT</strong><span>Context &amp; tone</span></span>
+                                <span class="hero-model-index">02</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-note">
+                            <span class="hero-note-mark" aria-hidden="true">↗</span>
+                            <p><strong>One text. Two perspectives.</strong><span>Independent signals come together in a single sentiment read.</span></p>
+                        </div>
                     </div>
 
-                    <!-- Action Buttons -->
-                    <div class="action-buttons">
-                        <button id="analyzeBtn" class="btn btn-primary analyze-btn" aria-label="Analyze sentiment of entered text">
-                            <span class="btn-content">
-                                <span class="btn-icon" aria-hidden="true">✨</span>
-                                <span class="btn-text">Analyze Sentiment</span>
-                            </span>
-                            <span class="btn-loader" aria-hidden="true">
-                                <span class="spinner"></span>
-                                <span>Analyzing…</span>
-                            </span>
-                        </button>
-                        <button id="voiceBtn" class="btn btn-voice" aria-label="Voice input" title="Click to dictate text">
-                            <span class="voice-icon">🎤</span>
-                            <span class="voice-waves" aria-hidden="true">
-                                <span class="wave"></span>
-                                <span class="wave"></span>
-                                <span class="wave"></span>
-                            </span>
-                        </button>
-                    </div>
+                    <div class="hero-workspace">
+                        <div class="workspace-heading">
+                            <div>
+                                <p class="eyebrow">NEW ANALYSIS</p>
+                                <p class="workspace-title">Start with your text</p>
+                            </div>
+                            <span class="workspace-limit">UP TO 5,000 CHARACTERS</span>
+                        </div>
 
-                    <!-- Loading Overlay -->
-                    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
-                        <div class="loading-spinner"></div>
-                        <p>Processing with AI models…</p>
+                        <div class="analyzer-card glass-card">
+                            <div class="textarea-wrapper">
+                                <label for="textInput" class="sr-only">Enter text to analyze</label>
+                                <textarea
+                                    id="textInput"
+                                    class="text-input"
+                                    placeholder="Paste a message, review, or a few lines of writing…"
+                                    rows="6"
+                                    maxlength="5000"
+                                    aria-describedby="charCount"
+                                ></textarea>
+                                <span class="char-count" id="charCount" aria-live="polite">0 / 5000</span>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button id="analyzeBtn" class="btn btn-primary analyze-btn" aria-label="Analyze sentiment of entered text">
+                                    <span class="btn-content">
+                                        <span class="btn-icon" aria-hidden="true">✦</span>
+                                        <span class="btn-text">Analyze sentiment</span>
+                                    </span>
+                                    <span class="btn-loader" aria-hidden="true">
+                                        <span class="spinner"></span>
+                                        <span>Analyzing…</span>
+                                    </span>
+                                </button>
+                                <button id="voiceBtn" class="btn btn-voice" aria-label="Voice input" title="Click to dictate text">
+                                    <span class="voice-icon">🎤</span>
+                                    <span class="voice-waves" aria-hidden="true">
+                                        <span class="wave"></span>
+                                        <span class="wave"></span>
+                                        <span class="wave"></span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="composer-footnote">
+                                <span class="composer-footnote-dot" aria-hidden="true"></span>
+                                <span>Your analyses are saved in your local history.</span>
+                                <span class="keyboard-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd></span>
+                            </div>
+
+                            <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+                                <div class="loading-spinner"></div>
+                                <p>Processing with AI models…</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -201,6 +235,7 @@
             <div class="container">
                 <div class="section-header">
                     <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
                         <h2 class="section-title">Analysis History</h2>
                         <p class="section-subtitle"><span id="historyCount">0</span> entries</p>
                     </div>
@@ -247,6 +282,7 @@
             <div class="container">
                 <div class="section-header">
                     <div>
+                        <p class="eyebrow">PATTERNS &amp; TRENDS</p>
                         <h2 class="section-title">Analytics Dashboard</h2>
                         <p class="section-subtitle">Visual insights from your analyses</p>
                     </div>
