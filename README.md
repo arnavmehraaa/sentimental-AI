@@ -149,6 +149,11 @@ ai-sentiment-analyzer/
 3. The recognized text will appear in the input box
 4. Click "Analyze Sentiment" to analyze
 
+Voice input requires a browser that supports the Web Speech API (such as
+Chrome or Edge), microphone permission, and a secure page. Use
+`http://localhost:8000` for local development; network-hosted pages must use
+HTTPS. Speech recognition may also require an internet connection.
+
 ### Viewing History
 - Scroll to the **History** section to see past analyses
 - Click the **delete** button to remove individual entries

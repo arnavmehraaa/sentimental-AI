@@ -44,22 +44,24 @@ function initVoiceInput() {
 
     // Create instance
     recognition = new SpeechRecognition();
-    recognition.lang            = 'en-US';
+    recognition.lang            = navigator.language || 'en-US';
     recognition.continuous      = false;
     recognition.interimResults  = true;
     recognition.maxAlternatives = 1;
 
     // ── Event: result ────────────────────────────────────────────
     recognition.onresult = (event) => {
-        let transcript = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-            transcript += event.results[i][0].transcript;
-        }
+        const transcript = Array.from(
+            { length: event.results.length },
+            (_, index) => event.results[index][0].transcript.trim()
+        )
+            .filter(Boolean)
+            .join(' ')
+            .replace(/\s+([,.!?;:])/g, '$1');
 
         if (textInput) {
             textInput.value = transcript;
-            // Trigger char count update
-            if (typeof updateCharCount === 'function') updateCharCount();
+            textInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
     };
 
@@ -71,7 +73,8 @@ function initVoiceInput() {
             'no-speech':        'No speech detected. Try again.',
             'audio-capture':    'Microphone not found or not accessible.',
             'not-allowed':      'Microphone permission denied. Please allow access.',
-            'network':          'Network error during voice recognition.',
+            'service-not-allowed': 'Microphone permission denied. Please allow access.',
+            'network':          'Network error during voice recognition. Check your internet connection and try again.',
             'aborted':          'Voice input cancelled.',
         };
 
@@ -117,8 +120,12 @@ function toggleVoiceInput() {
             recognition.start();
             startRecordingState();
         } catch (err) {
-            // Already started (can happen on rapid clicks)
-            console.warn('[Voice] Recognition already active:', err);
+            stopRecordingState();
+            console.error('[Voice] Unable to start recognition:', err);
+            const detail = err instanceof Error ? ` ${err.message}` : '';
+            if (typeof showToast === 'function') {
+                showToast(`Unable to start voice input.${detail}`, 'error');
+            }
         }
     }
 }
