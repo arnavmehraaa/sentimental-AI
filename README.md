@@ -149,10 +149,13 @@ ai-sentiment-analyzer/
 3. The recognized text will appear in the input box
 4. Click "Analyze Sentiment" to analyze
 
-Voice input requires a browser that supports the Web Speech API (such as
-Chrome or Edge), microphone permission, and a secure page. Use
-`http://localhost:8000` for local development; network-hosted pages must use
-HTTPS. Speech recognition may also require an internet connection.
+Voice input requires desktop Chrome or Edge, microphone permission, and a
+secure page. For local development, start the backend with
+`backend\run_backend.ps1` and open `http://localhost:8000` in Chrome or Edge;
+do not open `frontend\index.html` directly or use VS Code's built-in browser.
+Network-hosted pages must use HTTPS. The browser's speech-recognition service
+may be unreachable even when the device is online, for example when a VPN or
+firewall blocks that service.
 
 ### Viewing History
 - Scroll to the **History** section to see past analyses

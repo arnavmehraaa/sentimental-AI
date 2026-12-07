@@ -69,12 +69,15 @@ function initVoiceInput() {
     recognition.onerror = (event) => {
         console.error('[Voice] Error:', event.error);
 
+        const isVsCodeBrowser = /\bCode\/.*Electron/i.test(navigator.userAgent);
         const messages = {
             'no-speech':        'No speech detected. Try again.',
             'audio-capture':    'Microphone not found or not accessible.',
             'not-allowed':      'Microphone permission denied. Please allow access.',
             'service-not-allowed': 'Microphone permission denied. Please allow access.',
-            'network':          'Network error during voice recognition. Check your internet connection and try again.',
+            'network': isVsCodeBrowser
+                ? 'Voice recognition is unavailable in the VS Code browser. Run the app and open http://localhost:8000 in desktop Chrome or Edge.'
+                : 'The browser speech-recognition service could not be reached. This can happen even when you are online; try desktop Chrome or Edge and check whether a VPN or firewall blocks its speech service.',
             'aborted':          'Voice input cancelled.',
         };
 
